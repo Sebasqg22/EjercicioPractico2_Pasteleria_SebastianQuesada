@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container mt-4">
+
+            <h1 class="text-center mb-4">Catálogo de postres</h1>
+
+            <div th:if="${mensaje}" class="alert alert-success"
+                 th:text="${mensaje}"></div>
+
+            <div th:if="${error}" class="alert alert-danger"
+                 th:text="${error}"></div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4" th:each="p : ${postres}">
+
+                    <div class="card h-100">
+                        <div class="card-body">
+
+                            <h3 th:text="${p.nombre}"></h3>
+
+                            <p th:text="${p.descripcion}"></p>
+
+                            <p th:text="${p.categoriaPostre.nombre}"></p>
+
+                            <p class="precio">
+                                ₡<span th:text="${p.precio}"></span>
+                            </p>
+
+                            <p>
+                                Disponibles:
+                                <span th:text="${p.existencias}"></span>
+                            </p>
+
+                            <form th:action="@{/carrito/agregar}"
+                                  method="post"
+                                  sec:authorize="hasRole('CLIENTE')"
+                                  th:if="${p.existencias > 0}">
+
+                                <input type="hidden" name="idPostre"
+                                       th:value="${p.idPostre}">
+
+                                <input type="number" name="cantidad"
+                                       value="1" min="1"
+                                       th:max="${p.existencias}"
+                                       class="form-control mb-3" required>
+
+                                <button class="btn btn-primary w-100">
+                                    Agregar al carrito
+                                </button>
+
+                            </form>
+
+                            <a th:href="@{/login}"
+                               sec:authorize="isAnonymous()"
+                               class="btn btn-primary">
+                                Iniciar sesión para comprar
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+    </body>
+</html>

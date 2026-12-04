@@ -1,0 +1,169 @@
+body {
+    background-color: #e8def8;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+.menu-principal {
+    background-color: #AD8AFF;
+}
+.navbar-brand {
+    font-size: 26px;
+    font-weight: bold;
+}
+.nav-link {
+    color: #ffffff !important;
+}
+
+.nav-link:hover {
+    color: #ffd1dc !important;
+}
+.pie-pagina {
+    background-color: #AD8AFF;
+    color: white;
+}
+h1, h2, h3 {
+    color: #784b36;
+    font-weight: bold;
+}
+.btn-primary {
+    background-color: #B76285;
+    border-color: #B76285;
+}
+.btn-primary:hover {
+    background-color: #914858;
+    border-color: #914858;
+}
+.card {
+    border: 1px solid #ead5c5;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px #00000015;
+}
+.card-header {
+    background-color: #f3d5d8;
+    color: #54382d;
+    font-weight: bold;
+}
+.table thead th {
+    background-color: #AD8AFF;
+    color: white;
+}
+.precio {
+    color: #914858;
+    font-size: 22px;
+    font-weight: bold;
+}
+.portada {
+    background-color: #f3d5d8;
+    padding: 70px 20px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #B76285;
+    box-shadow: 0 0 5px #b5657650;
+}
+.btn {
+    border-radius: 25px;
+    padding: 10px 22px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px #00000025;
+}
+
+.btn-primary {
+    background-color: #784b36;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #593525;
+}
+
+.btn-success {
+    background-color: #568268;
+    color: white;
+}
+
+.btn-warning {
+    background-color: #e5bd83;
+    color: #54382d;
+}
+
+.btn-danger {
+    background-color: #b74c4c;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #82756e;
+    color: white;
+}
+
+.btn-sm {
+    padding: 6px 15px;
+    font-size: 13px;
+}
+
+.btn-outline-light {
+    border: 1px solid white;
+}
+.navbar-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+}
+
+.menu-principal {
+    position: relative;
+    min-height: 65px;
+}
+.navbar-brand {
+    position: static;
+    transform: none;
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 15px 0;
+}
+
+.menu-principal .container {
+    flex-wrap: wrap;
+}
+
+.menu-principal .navbar-collapse {
+    flex-basis: 100%;
+    justify-content: center;
+}
+
+.menu-principal .navbar-nav {
+    margin: auto !important;
+}
+
+.menu-principal .navbar-toggler {
+    margin: 10px auto;
+}
+.card-body {
+    text-align: center;
+}
+
+.card-body .btn {
+    display: inline-block;
+    margin: 10px auto;
+}
+.btn-primary {
+    background-color: #7545B8;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #59328F;
+    color: white;
+}

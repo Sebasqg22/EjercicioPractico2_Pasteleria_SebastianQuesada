@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: header}"></header>
+        <main class="container mt-4">
+            <h1>Mi carrito de compras</h1>
+            <div th:if="${mensaje}" class="alert alert-success"
+                 th:text="${mensaje}"></div>
+            <div th:if="${error}" class="alert alert-danger"
+                 th:text="${error}"></div>
+            <div th:if="${#maps.isEmpty(carrito)}"
+                 class="alert alert-info">
+                El carrito está vacío.
+                <a th:href="@{/postres/catalogo}">
+                    Ver catálogo
+                </a>
+            </div>
+            <div th:unless="${#maps.isEmpty(carrito)}">
+                <div class="table-responsive">
+
+                    <table class="table table-striped">
+
+                        <thead>
+                            <tr>
+                                <th>Postre</th>
+                                <th>Precio</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="p : ${postres}"
+                                th:if="${carrito.containsKey(p.idPostre)}">
+                                <td th:text="${p.nombre}"></td>
+                                <td>
+                                    ₡<span th:text="${p.precio}"></span>
+                                </td>
+                                <td>
+                                    <form th:action="@{/carrito/actualizar}"
+                                          method="post" class="d-flex gap-2">
+
+                                        <input type="hidden" name="idPostre"
+                                               th:value="${p.idPostre}">
+
+                                        <input type="number" name="cantidad"
+                                               th:value="${carrito.get(p.idPostre)}"
+                                               min="1"
+                                               th:max="${p.existencias}"
+                                               class="form-control"
+                                               style="width: 90px" required>
+
+                                        <button class="btn btn-warning btn-sm">
+                                            Actualizar
+                                        </button>
+                                    </form>
+                                </td>
+                                <td>
+                                    ₡<span th:text="${p.precio * carrito.get(p.idPostre)}"></span>
+                                </td>
+                                <td>
+                                    <form th:action="@{/carrito/eliminar/{id}(id=${p.idPostre})}"
+                                          method="post">
+                                        <button class="btn btn-danger btn-sm">
+                                            Eliminar
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card ms-auto mt-4" style="max-width: 400px">
+                    <div class="card-header">Resumen del pedido</div>
+                    <div class="card-body">
+                        <p>
+                            Subtotal:
+                            ₡<span th:text="${subtotal}"></span>
+                        </p>
+                        <p>
+                            Impuesto:
+                            ₡<span th:text="${impuesto}"></span>
+                        </p>
+                        <p>
+                            Envío:
+                            ₡<span th:text="${envio}"></span>
+                        </p>
+                        <hr>
+                        <h3>
+                            Total:
+                            ₡<span th:text="${total}"></span>
+                        </h3>
+                        <form th:action="@{/carrito/confirmar}" method="post">
+                            <button class="btn btn-primary w-100">
+                                Confirmar pedido
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <a th:href="@{/postres/catalogo}"
+               class="btn btn-secondary mt-3">
+                Continuar comprando
+            </a>
+        </main>
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+    </body>
+</html>

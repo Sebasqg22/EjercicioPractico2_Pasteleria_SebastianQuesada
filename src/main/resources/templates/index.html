@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: header}"></header>
+        <main class="container mt-4">
+            <section class="portada">
+                <h1>Bienvenidos a Antojitos Dulces</h1>
+                <p class="lead">
+                    Veni y aprovecha de los mejores postres artesanales
+                    preparados con dedicación y con muy buen sabor.
+                </p>
+                <a th:href="@{/postres/catalogo}"
+                   class="btn btn-danger btn-lg">
+                    Ver los postres
+                </a>
+            </section>
+            <section class="mt-5">
+                <h2 class="text-center mb-3">
+                    Especialidades
+                </h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-60">
+                            <div class="card-body text-start">
+                                <h3>Pasteles</h3>
+                                <p>
+                                    Tenemos pasteles para cumpleaños,
+                                    celebraciones, contacte con nosotres y cotize su pastel.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-60">
+                            <div class="card-body text-center">
+                                <h3>Cheesecakes</h3>
+                                <p>
+                                    cheesecakes muy deliciosos con
+                                    diferentes sabores y frutas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-60">
+                            <div class="card-body text-start">
+                                <h3>Postres individuales</h3>
+                                <p>
+                                    Antojos para que disfrutes
+                                    en cualquier momento del día.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="mt-4">
+                <div class="card">
+                    <div class="card-body text-center p-4">
+                        <h2>Promoción del mes</h2>
+                        <p>
+                            Obtené un 15% de descuento en
+                            nuestros pasteles seleccionados.
+                        </p>
+                        <a th:href="@{/postres/catalogo}"
+                           class="btn btn-danger">
+                            Consultar catálogo
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <section class="mt-5">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Ubicación</h2>
+                        <p>Alajuela, Costa Rica.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h2>Horario de atención</h2>
+                        <p>Lunes a sábado: 9:00 a.m. - 7:00 p.m.</p>                    
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+    </body>
+</html>

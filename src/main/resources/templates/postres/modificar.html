@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container mt-4">
+
+            <div class="card mx-auto" style="max-width: 700px">
+
+                <div class="card-header">Modificar postre</div>
+
+                <div class="card-body">
+
+                    <form th:action="@{/postres/guardar}"
+                          th:object="${postre}" method="post">
+
+                        <input type="hidden" th:field="*{idPostre}">
+
+                        <label>Nombre</label>
+                        <input type="text" th:field="*{nombre}"
+                               class="form-control mb-3"
+                               maxlength="60" required>
+
+                        <label>Categoría</label>
+                        <select th:field="*{categoriaPostre}"
+                                class="form-select mb-3" required>
+
+                            <option th:each="c : ${categorias}"
+                                    th:value="${c.idCategoria}"
+                                    th:text="${c.nombre}">
+                            </option>
+
+                        </select>
+
+                        <label>Descripción</label>
+                        <textarea th:field="*{descripcion}"
+                                  class="form-control mb-3"
+                                  maxlength="200"></textarea>
+
+                        <label>Precio</label>
+                        <input type="number" th:field="*{precio}"
+                               class="form-control mb-3"
+                               min="0" step="0.01" required>
+
+                        <label>Existencias</label>
+                        <input type="number" th:field="*{existencias}"
+                               class="form-control mb-3"
+                               min="0" required>
+
+                        <div class="form-check mb-3">
+                            <input type="checkbox" th:field="*{activo}"
+                                   class="form-check-input">
+                            <label>Activo</label>
+                        </div>
+
+                        <button class="btn btn-primary">
+                            Guardar cambios
+                        </button>
+
+                        <a th:href="@{/postres/listado}"
+                           class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                    </form>
+                </div>
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+    </body>
+</html>

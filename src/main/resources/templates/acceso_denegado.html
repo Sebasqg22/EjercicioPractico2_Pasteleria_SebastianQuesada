@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: header}"></header>
+        <main class="container text-center mt-5">
+            <h1>403 - Acceso denegado</h1>
+            <p>No tenés permisos para acceder a esta página.</p>
+            <a th:href="@{/}" class="btn btn-primary">
+                Volver al inicio
+            </a>
+        </main>
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+    </body>
+</html>>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container mt-4">
+
+            <div class="card mx-auto" style="max-width: 650px">
+
+                <div class="card-header">Modificar categoría</div>
+
+                <div class="card-body">
+
+                    <form th:action="@{/categorias/guardar}"
+                          th:object="${categoria}" method="post">
+
+                        <input type="hidden" th:field="*{idCategoria}">
+
+                        <label>Nombre</label>
+                        <input type="text" th:field="*{nombre}"
+                               class="form-control mb-3" maxlength="40" required>
+
+                        <label>Descripción</label>
+                        <textarea th:field="*{descripcion}"
+                                  class="form-control mb-3"
+                                  maxlength="150"></textarea>
+
+                        <div class="form-check mb-3">
+                            <input type="checkbox" th:field="*{activo}"
+                                   class="form-check-input">
+                            <label>Activa</label>
+                        </div>
+
+                        <button class="btn btn-primary">
+                            Guardar cambios
+                        </button>
+
+                        <a th:href="@{/categorias/listado}"
+                           class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container mt-4">
+
+            <h1>Reporte de ventas</h1>
+
+            <div class="card mt-4">
+
+                <div class="card-header">
+                    Ventas por postre
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${#lists.isEmpty(ventas)}"
+                         class="alert alert-info">
+                        Todavía no hay ventas registradas.
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped">
+
+                            <thead>
+                                <tr>
+                                    <th>Postre</th>
+                                    <th>Unidades vendidas</th>
+                                    <th>Total vendido</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr th:each="v : ${ventas}">
+
+                                    <td th:text="${v[0]}"></td>
+                                    <td th:text="${v[1]}"></td>
+                                    <td>
+                                        ₡<span th:text="${v[2]}"></span>
+                                    </td>
+
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+    </body>
+</html>
